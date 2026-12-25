@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emily, the journal that writes back</title>
+<meta name="claude:search" content="Landing page for Emily, a journaling and mood app with its own AI. Shows the app screens, how it works in three steps, an example conversation, the main features, common questions and a button to get the app. Blush pink, berry, sand and deep green with a large sun arc.">
+<meta name="description" content="Emily is a private journal with an AI to talk to. Write about your day, talk it through, take one small step. Free to download on Google Play.">
+<link rel="canonical" href="https://emilyai.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emily, the journal that writes back">
+<meta property="og:description" content="Write about your day, then talk it through with Emily. Free to download on Google Play.">
+<meta property="og:url" content="https://emilyai.app/">
+<meta property="og:image" content="https://emilyai.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5D8D5">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* Pinks, sands and mood colours are sampled from the Emily app screen. Greens come from the logo. */
+:root {
+  color-scheme: light;
+  --blush: #F5D8D5;  --berry: #AF2A5B;  --berry-deep: #8F1F49;
+  --green: #3B6058;  --green-deep: #2B4841;
+  --sand: #EDE4D7;   --oat: #F2EDE1;    --paper: #FEFCFB;
+  --ink: #2A241F;    --soft: #65594F;
+  --mint: #D5E9DE;   --butter: #F5E3B5; --lavender: #DFD8F1;
+  --happy: #E2A93D;  --calm: #62A382;   --okay: #A29B92;  --anxious: #7F6CB9;  --sad: #4070A6;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 Outfit, "Avenir Next", Avenir, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.6vw, 90px); line-height: .99; }
+h2 { font-size: clamp(36px, 4.8vw, 62px); line-height: 1.04; }
+h3 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.15; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; border-radius: 8px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 34px; border-radius: 99px; background: var(--berry); color: #fff; font-size: 19px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--berry-deep); }
+.btn:focus-visible { border-radius: 99px; }
+.btn.small { min-height: 46px; padding: 0 24px; font-size: 17px; }
+.btn.white { background: #fff; color: var(--green-deep); }
+.btn.white:hover { background: var(--blush); }
+.dot { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--c, #E6DACB); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--blush); }
+.top .wrap { display: flex; align-items: center; gap: 32px; height: 76px; }
+.top .logo { margin-right: auto; }
+.top img { width: 112px; height: auto; }
+.top nav { display: flex; gap: 30px; font-size: 17px; }
+.top nav a { padding: 10px 0; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Hero */
+.hero { background: var(--blush); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; gap: 24px; height: clamp(600px, 100vh - 76px, 760px); }
+.hero-copy { position: relative; z-index: 2; padding-bottom: 32px; }
+.hero-copy p { text-wrap: balance; max-width: 34ch; margin: 26px 0 34px; font-size: 21px; line-height: 1.45; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.cta .text { padding: 12px 0; font-weight: 500; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--berry); }
+.stage { position: relative; align-self: stretch; }
+.stage .arc { position: absolute; left: 50%; bottom: 0; width: 1000px; height: 640px; margin-left: -500px; overflow: visible; }
+.stage .sun-r { display: none; }
+.stage .ph { position: absolute; }
+.stage .front { left: 6%; top: 74px; z-index: 2; }
+.stage .back { right: -1%; top: 176px; }
+.stage .back .in { padding-left: 3.6em; } /* keeps the chat clear of the phone in front */
+
+/* Phone mock-ups. Sized in em, so font-size scales the whole phone. */
+.ph { width: 19em; height: 41em; padding: .62em; border-radius: 3.1em; background: var(--ink); font-size: 16px; line-height: 1.4; }
+.ph .in { display: flex; flex-direction: column; gap: .7em; height: 100%; padding: .75em; border-radius: 2.5em; background: var(--sand); overflow: hidden; }
+.ph .in > * { flex: none; }
+.ph p, .ph b { font-size: .88em; }
+.ph b { font-weight: 500; }
+.ph small { font-size: .74em; color: var(--soft); }
+.ph .face { display: grid; place-items: center; flex: none; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--berry); color: #fff; font-weight: 600; }
+.ph .hi { padding: 1.05em; border-radius: 1.8em; background: var(--blush); }
+.ph .who { display: flex; align-items: center; gap: .6em; line-height: 1.2; }
+.ph .who b, .ph .who small { display: block; }
+.ph .h { margin: .55em 0 .25em; font-size: 1.62em; font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
+.ph .box { padding: .9em; border-radius: 1.3em; background: var(--paper); }
+.ph .hi .box { margin: .85em 0 .7em; }
+.ph .five { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; margin-top: .6em; }
+.ph .five span { display: grid; justify-items: center; gap: .35em; font-size: .7em; }
+.ph .five .dot { width: 2.5em; }
+.ph .bar { padding: .72em; border-radius: 9em; background: var(--berry); color: #fff; font-size: .9em; font-weight: 500; text-align: center; }
+.ph .day svg { display: block; width: 100%; height: auto; margin: .3em 0 .5em; }
+.ph .row { display: flex; justify-content: space-between; }
+.ph .step { padding: .75em .85em; border-radius: 1.05em; background: var(--oat); }
+.ph .step small { display: block; }
+.ph .msg { max-width: 85%; align-self: flex-start; padding: .65em .9em; border-radius: .35em 1.3em 1.3em 1.3em; background: var(--blush); }
+.ph .msg.me { align-self: flex-end; border-radius: 1.3em 1.3em .35em 1.3em; background: var(--paper); }
+
+.ph .tabs { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; margin: auto -.75em -.75em; padding: .55em .7em 1em; background: var(--paper); text-align: center; }
+.ph .tabs span { font-size: .72em; color: var(--soft); }
+.ph .tabs .on { color: var(--ink); font-weight: 600; }
+.ph .tabs .chat { justify-self: center; padding: .85em .95em; border-radius: 2em; background: var(--berry); color: #fff; }
+
+/* How it works */
+.how { padding: 112px 0 120px; }
+.how ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 64px; padding: 0; list-style: none; }
+.how .pic { display: grid; align-items: center; height: 170px; margin-bottom: 26px; }
+.how li > p { margin-top: 8px; max-width: 32ch; color: var(--soft); }
+.how .moods { display: flex; align-items: center; }
+.how .moods .dot { flex: none; width: 23.2%; margin-right: -4%; border: 4px solid var(--paper); }
+.how .moods svg { display: block; width: 100%; fill: none; stroke: var(--ink); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.how .note { padding: 26px 28px; border-radius: 30px; background: var(--butter); font-size: 23px; line-height: 1.3; }
+.how .note::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 4px; vertical-align: -.18em; background: var(--berry); }
+.how .said { display: flex; gap: 12px; align-items: flex-start; }
+.how .said img { flex: none; width: 48px; height: 48px; border-radius: 15px; box-shadow: 0 0 0 1.5px var(--sand); }
+.how .said p { padding: 20px 24px; border-radius: 8px 30px 30px 30px; background: var(--blush); font-size: 21px; line-height: 1.32; }
+
+/* The AI */
+.ai { background: var(--berry); color: #fff; }
+.ai .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 88px; align-items: center; padding: 120px 0; }
+.ai h2 + p { margin-top: 22px; max-width: 36ch; font-size: 21px; line-height: 1.45; }
+.ai .aside { margin-top: 28px; font-size: 16px; color: #FBE3E8; }
+.talk { display: flex; flex-direction: column; gap: 12px; font-size: 21px; line-height: 1.35; }
+.talk p { max-width: 82%; padding: 16px 24px; }
+.talk .em { align-self: flex-start; border-radius: 8px 30px 30px 30px; background: var(--blush); color: var(--ink); }
+.talk .me { align-self: flex-end; border-radius: 30px 30px 8px 30px; background: var(--berry-deep); }
+.talk time { align-self: center; padding: 10px 0 2px; font-size: 16px; color: #FBE3E8; }
+.talk.wait > * { opacity: 0; translate: 0 14px; }
+.talk.play > * { transition: opacity .45s, translate .45s; transition-delay: calc(var(--i) * .5s); }
+
+/* Features */
+.feat { background: var(--sand); padding: 120px 0; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 56px; }
+.tile { grid-column: span 5; display: flex; flex-direction: column; gap: 36px; min-height: 400px; padding: 36px; border-radius: 40px; background: var(--c); overflow: hidden; }
+.tile.w { grid-column: span 7; }
+.tile h3 + p { margin-top: 8px; max-width: 36ch; }
+.tile .art { margin-top: auto; }
+.entry { padding: 26px; border-radius: 28px; background: var(--paper); }
+.entry small { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 15px; color: var(--soft); }
+.entry small .dot { width: 15px; }
+.entry > p { font-size: 20px; line-height: 1.38; }
+.entry .ask { margin: 14px 0 18px; padding: 16px 20px; border-radius: 8px 24px 24px 24px; background: var(--blush); }
+.entry b { display: block; font-weight: 500; color: var(--berry); }
+.moodrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; font-size: 15px; }
+.moodrow .dot { margin-bottom: 10px; }
+.wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 22px 16px; border-radius: 28px; background: var(--paper); text-align: center; font-size: 15px; }
+.wk .dot { margin-bottom: 8px; }
+.wk span:last-child .dot { background: none; border: 2.5px dashed var(--berry); }
+.todo { display: grid; gap: 10px; }
+.todo span { display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 22px; background: var(--paper); font-size: 19px; }
+.todo span::before { content: ""; flex: none; width: 24px; height: 24px; border: 2.5px solid var(--okay); border-radius: 50%; }
+.todo .done::before { border-color: var(--green); background: radial-gradient(circle, #fff 0 4px, var(--green) 4.6px); }
+.tile.breath { position: relative; background: var(--green); color: #fff; }
+.tile.breath > div { position: relative; z-index: 1; }
+.rings { position: absolute; right: -70px; bottom: -170px; width: 440px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, var(--happy) 0 39%, #6F7F5B 39.4% 69%, #507062 69.4%); }
+.reads { display: grid; }
+.reads span { padding: 17px 0; border-top: 2px solid var(--sand); font-size: 20px; line-height: 1.3; }
+
+/* Privacy */
+.priv { padding: 120px 0; }
+.priv .wrap, .price .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 88px; align-items: start; }
+.priv h2 + p, .price h2 + p { margin-top: 22px; max-width: 36ch; font-size: 21px; line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 22px; }
+.links a { padding: 10px 0; font-weight: 500; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--berry); }
+.facts { display: grid; gap: 32px; }
+.facts p { margin-top: 6px; max-width: 54ch; color: var(--soft); }
+
+/* Pricing */
+.price { background: var(--blush); padding: 120px 0; }
+.price ul { margin: 18px 0 0; padding-left: 22px; }
+.price li { padding: 4px 0; }
+.price li::marker { color: var(--berry); }
+.plans { padding: 10px 36px; border-radius: 40px; background: var(--paper); }
+.plans > div { padding: 28px 0; }
+.plans > div + div { border-top: 2px solid var(--sand); }
+.plans p { margin-top: 6px; }
+.price .fine { margin-top: 20px; font-size: 16px; color: var(--soft); }
+
+/* Questions */
+.asks { padding: 120px 0; }
+.asks .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px 72px; }
+.asks details { border-bottom: 2px solid var(--sand); }
+.asks summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 23px; font-weight: 500; line-height: 1.3; cursor: pointer; list-style: none; }
+.asks details:first-child summary { padding-top: 10px; }
+.asks summary::-webkit-details-marker { display: none; }
+.asks summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--berry); border-width: 0 3px 3px 0; rotate: 45deg; transition: rotate .2s; }
+.asks [open] summary::after { rotate: 225deg; }
+.asks details p { padding: 0 48px 26px 0; max-width: 60ch; }
+
+/* Get the app */
+.get { background: var(--green); color: #fff; padding: 120px 0 128px; text-align: center; }
+.get img { width: 104px; height: 104px; margin: 0 auto 32px; border-radius: 27px; }
+.get h2 { font-size: clamp(42px, 6.6vw, 88px); }
+.get p { margin: 20px auto 36px; font-size: 21px; }
+.get .ios { margin: 26px 0 0; font-size: 17px; }
+.get :focus-visible, footer :focus-visible { outline-color: #fff; }
+footer { background: var(--green-deep); color: var(--oat); padding: 44px 0 48px; font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: center; justify-content: space-between; }
+footer img { width: 128px; height: auto; }
+footer p { max-width: 62ch; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+footer nav a { padding: 10px 0; text-underline-offset: 5px; }
+footer .legal { flex-basis: 100%; max-width: none; }
+
+@media (max-width: 1100px) {
+  .stage .front { left: 0; }
+  .stage .back { right: -6%; }
+  .stage .arc { width: 800px; height: 512px; margin-left: -400px; }
+  .ph { font-size: 14.5px; }
+  .ai .wrap { gap: 48px; }
+  .how ol { gap: 36px; }
+}
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .top .wrap { height: 68px; }
+  .top img { width: 100px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); height: auto; gap: 0; padding-top: 40px; }
+  .hero-copy { padding: 0; }
+  .hero-copy p { margin: 20px 0 28px; font-size: 20px; }
+  .stage { height: 470px; margin-top: 48px; }
+  .stage .arc { bottom: auto; top: 0; width: 1000px; height: 640px; margin-left: -500px; }
+  .stage .front { left: 50%; margin-left: -18em; top: 20px; }
+  .stage .back { right: auto; left: 50%; margin-left: -1.6em; top: 92px; }
+  .how, .feat, .asks, .priv, .price { padding: 80px 0; }
+  .priv .wrap, .price .wrap { grid-template-columns: minmax(0, 1fr); }
+  .plans { padding: 4px 24px; border-radius: 34px; }
+  .how ol { grid-template-columns: minmax(0, 1fr); gap: 52px; margin-top: 44px; }
+  .how .pic { height: auto; margin-bottom: 20px; }
+  .how .moods { max-width: 360px; }
+  .ai .wrap { grid-template-columns: minmax(0, 1fr); padding: 80px 0; }
+  .talk { font-size: 19px; }
+  .grid { margin-top: 40px; }
+  .tile, .tile.w { grid-column: 1 / -1; min-height: 0; padding: 28px 24px; border-radius: 34px; }
+  .tile.breath { min-height: 350px; }
+  .asks .wrap { grid-template-columns: minmax(0, 1fr); }
+  .asks details p { padding-right: 20px; }
+  .get { padding: 88px 0 96px; }
+}
+@media (max-width: 640px) {
+  .stage { height: 500px; margin-top: 36px; }
+  .stage .arc { width: 520px; height: 333px; margin-left: -260px; }
+  .stage .sun-l, .stage .back { display: none; }
+  .stage .sun-r { display: block; }
+  .stage .front { margin-left: -9.5em; top: 64px; }
+}
+@media (max-width: 420px) {
+  .ph { font-size: 14px; }
+  .moodrow { gap: 8px; font-size: 14px; }
+  .wk { gap: 5px; padding: 18px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><img src="assets/emily-logo.png" width="720" height="306" alt="Emily"></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="https://play.google.com/store/apps/details?id=com.emilyai.app">Get Emily</a>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>The journal that writes back</h1>
+      <p>Write about your day, or just talk it through. Emily is a private AI who listens, asks gentle questions and remembers what matters.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.emilyai.app">Get it on Google Play</a>
+        <a class="text" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="stage" role="img" aria-label="Two screens from the Emily app: the Today screen with a mood check-in, and a chat with Emily">
+      <svg class="arc" viewBox="0 0 1000 640" fill="none" stroke-width="22" stroke-linecap="round" aria-hidden="true">
+        <path d="M672 121 Q836 253 1000 650" stroke="#B3A8DC"/>
+        <path d="M328 121 Q500 -17 672 121" stroke="#E59F91"/>
+        <path d="M0 650 Q164 253 328 121" stroke="#E2A93D"/>
+        <g class="sun-l"><circle cx="164" cy="319" r="58" fill="#FBEBC6"/><circle cx="164" cy="319" r="37" fill="#E19A1F"/></g>
+        <g class="sun-r"><circle cx="798" cy="261" r="58" fill="#FBEBC6"/><circle cx="798" cy="261" r="37" fill="#E19A1F"/></g>
+      </svg>
+      <div class="ph front" aria-hidden="true"><div class="in">
+        <div class="hi">
+          <div class="who"><span class="face">E</span><span><b>Emily</b><small>Here now, this morning</small></span></div>
+          <div class="h">Good morning.</div>
+          <p>Yesterday you couldn’t quite find the words. That’s okay. Let’s start small.</p>
+          <div class="box"><b>How are you feeling right now?</b>
+            <div class="five">
+              <span><i class="dot" style="--c:var(--happy)"></i>Happy</span><span><i class="dot" style="--c:var(--calm)"></i>Calm</span><span><i class="dot" style="--c:var(--okay)"></i>Okay</span><span><i class="dot" style="--c:var(--anxious)"></i>Anxious</span><span><i class="dot" style="--c:var(--sad)"></i>Sad</span>
+            </div>
+          </div>
+          <div class="bar">Reply to Emily</div>
+        </div>
+        <div class="box day">
+          <div class="row"><b>Your day</b><small>09:49</small></div>
+          <svg viewBox="0 0 240 72" fill="none" stroke-width="5" stroke-linecap="round">
+            <path d="M161 16 Q200 32 235 66" stroke="#B3A8DC"/><path d="M79 16 Q120 0 161 16" stroke="#E8B4A6"/><path d="M5 66 Q40 32 79 16" stroke="#E2A93D"/>
+            <circle cx="60" cy="25" r="10" fill="#FBEBC6"/><circle cx="60" cy="25" r="6" fill="#E19A1F"/>
+          </svg>
+          <div class="step"><small>One small step for this morning</small><b>Take a short walk</b></div>
+        </div>
+        <div class="tabs"><span class="on">Today</span><span>Journal</span><span class="chat">Chat</span><span>Steps</span><span>Learning</span></div>
+      </div></div>
+      <div class="ph back" aria-hidden="true"><div class="in">
+        <div class="who" style="padding:.5em .4em"><span class="face">E</span><span><b>Emily</b><small>Chat</small></span></div>
+        <p class="msg">You’re home. How did it go?</p>
+        <p class="msg me">Better than I thought. I even made them laugh.</p>
+        <p class="msg">On Monday you were sure you’d freeze. What was different?</p>
+        <p class="msg me">I’d written it all down first.</p>
+        <p class="msg">Worth remembering for next time.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">A minute is enough</h2>
+    <ol>
+      <li>
+        <div class="pic" aria-hidden="true"><div class="moods">
+          <i class="dot" style="--c:var(--happy)"><svg viewBox="0 0 100 100"><path d="M36 42h.01M64 42h.01" stroke-width="10"/><path d="M32 57q18 20 36 0"/></svg></i>
+          <i class="dot" style="--c:var(--calm)"><svg viewBox="0 0 100 100"><path d="M29 42q7 7 14 0M57 42q7 7 14 0M38 61q12 8 24 0"/></svg></i>
+          <i class="dot" style="--c:var(--okay)"><svg viewBox="0 0 100 100"><path d="M36 42h.01M64 42h.01" stroke-width="10"/><path d="M37 63h26"/></svg></i>
+          <i class="dot" style="--c:var(--anxious)"><svg viewBox="0 0 100 100"><path d="M36 46h.01M64 46h.01" stroke-width="10"/><path d="M28 35l12-5M72 35l-12-5M34 65q5.3-7 10.6 0t10.6 0t10.6 0"/></svg></i>
+          <i class="dot" style="--c:var(--sad)"><svg viewBox="0 0 100 100"><path d="M36 42h.01M64 42h.01" stroke-width="10"/><path d="M35 68q15-15 30 0"/></svg></i>
+        </div></div>
+        <h3>1. Tap how you feel</h3>
+        <p>Happy, calm, okay, anxious or sad. One tap is enough.</p>
+      </li>
+      <li>
+        <div class="pic" aria-hidden="true"><div class="note">Long day. Forgot lunch, but the bus was on time for once</div></div>
+        <h3>2. Write what happened</h3>
+        <p>A few words or a full page. You can also tap the microphone and say it.</p>
+      </li>
+      <li>
+        <div class="pic" aria-hidden="true"><div class="said"><img src="assets/icon-180.png" width="180" height="180" alt=""><p>A bus on time is a small win. Have you eaten now?</p></div></div>
+        <h3>3. Talk it through with Emily</h3>
+        <p>Tell her in chat, and she answers. Keep going, or close the app and get on with your evening.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="ai" aria-labelledby="ai-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ai-h">Emily remembers what you said</h2>
+      <p>She picks up on what you tell her, asks about it, and comes back to it next time you talk.</p>
+      <p class="aside">An example conversation. Remembering between chats is part of Premium.</p>
+    </div>
+    <div class="talk" id="talk">
+      <time>Monday, 21:40</time>
+      <p class="me"><span class="sr">You: </span>Big meeting tomorrow. I keep going over it.</p>
+      <p class="em"><span class="sr">Emily: </span>Which bit do you keep landing on?</p>
+      <p class="me"><span class="sr">You: </span>That I’ll freeze when they ask questions.</p>
+      <p class="em"><span class="sr">Emily: </span>Let’s write two answers down tonight, so they’re ready.</p>
+      <time>Tuesday, 08:10</time>
+      <p class="em"><span class="sr">Emily: </span>Morning. It’s meeting day. How did you sleep?</p>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <h2 id="feat-h">What you get with Emily</h2>
+    <div class="grid">
+      <div class="tile w" style="--c:var(--butter)">
+        <div><h3>Your journal</h3><p>Write as much or as little as you like, or say it out loud. If the page feels blank, ask Emily to start you off.</p></div>
+        <div class="art entry">
+          <small><i class="dot" style="--c:var(--happy)"></i>Thursday, 21:14</small>
+          <div class="ask"><b>Emily</b>What’s one small thing from today you’d like to remember?</div>
+          <p>Made soup. Ate it on the balcony in my coat.</p>
+        </div>
+      </div>
+      <div class="tile" style="--c:var(--paper)">
+        <div><h3>Mood check-ins</h3><p>No words yet? Pick a mood and leave it there. It still counts.</p></div>
+        <div class="art moodrow">
+          <span><i class="dot" style="--c:var(--happy)"></i>Happy</span><span><i class="dot" style="--c:var(--calm)"></i>Calm</span><span><i class="dot" style="--c:var(--okay)"></i>Okay</span><span><i class="dot" style="--c:var(--anxious)"></i>Anxious</span><span><i class="dot" style="--c:var(--sad)"></i>Sad</span>
+        </div>
+      </div>
+      <div class="tile" style="--c:var(--lavender)">
+        <div><h3>Your week in colour</h3><p>One dot a day, so you can see how things have really been going.</p></div>
+        <div class="art wk" role="img" aria-label="A sample week of mood dots">
+          <span><i class="dot" style="--c:var(--okay)"></i>T</span><span><i class="dot" style="--c:var(--anxious)"></i>F</span><span><i class="dot" style="--c:var(--calm)"></i>S</span><span><i class="dot" style="--c:var(--happy)"></i>S</span><span><i class="dot" style="--c:var(--sad)"></i>M</span><span><i class="dot" style="--c:var(--happy)"></i>T</span><span><i class="dot"></i>W</span>
+        </div>
+      </div>
+      <div class="tile w" style="--c:var(--mint)">
+        <div><h3>One small step</h3><p>Something doable that you and Emily agree on. It’s fine if it waits until tomorrow.</p></div>
+        <div class="art todo"><span class="done">Take a short walk</span><span>Drink a glass of water</span><span>Message one person</span></div>
+      </div>
+      <div class="tile w breath">
+        <div><h3>Exercises to slow down</h3><p>Short, quiet exercises for when your head is loud.</p></div>
+        <i class="rings" aria-hidden="true"></i>
+      </div>
+      <div class="tile" style="--c:var(--paper)">
+        <div><h3>Short reads</h3><p>Short, gentle pieces for when you have a moment.</p></div>
+        <div class="art reads"><span>On anxiety</span><span>On stress</span><span>On grief</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="priv" id="privacy" aria-labelledby="p-h">
+  <div class="wrap">
+    <div>
+      <h2 id="p-h">Who can read what you write</h2>
+      <p>The short version. The full detail is in the privacy policy.</p>
+      <div class="links"><a href="https://emilyai.app/privacy">Privacy policy</a><a href="https://emilyai.app/delete-account">Delete your account</a></div>
+    </div>
+    <div class="facts">
+      <div><h3>Your chats are stored</h3><p>That’s how Emily picks up where you left off. Access is limited to the people who need it to run the service.</p></div>
+      <div><h3>An AI company processes your messages</h3><p>Emily’s replies are written by an AI model from Anthropic, so your messages are sent there to be answered.</p></div>
+      <div><h3>Your data isn’t sold</h3><p>Your chats, moods and journal are never shared for advertising and never made public.</p></div>
+      <div><h3>You can take it back</h3><p>See what Emily remembers, correct it or ask her to forget it. Get a copy of your data, or delete your account, from Settings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div>
+      <h2 id="pr-h">Free to download</h2>
+      <p>Premium is there if you want more time with Emily. Every plan unlocks the same things:</p>
+      <ul>
+        <li>Unlimited conversation</li>
+        <li>Emily remembers you between chats</li>
+        <li>Full mood and journal insights</li>
+      </ul>
+    </div>
+    <div>
+      <div class="plans">
+        <div><h3>Most Popular</h3><p>A monthly package. Renews every month until you cancel.</p></div>
+        <div><h3>Support Us</h3><p>The full monthly price, with a free trial first if you’re eligible. Renews every month until you cancel.</p></div>
+        <div><h3>Daily Rate</h3><p>24 hours of Premium, paid once. It never renews.</p></div>
+      </div>
+      <p class="fine">You’ll see prices in your own currency in the app before you pay. Cancel any time in Google Play, at least 24 hours before your plan renews.</p>
+    </div>
+  </div>
+</section>
+
+<section class="asks" id="questions" aria-labelledby="q-h">
+  <div class="wrap">
+    <h2 id="q-h">Before you start</h2>
+    <div>
+      <details open><summary>Is Emily a real person?</summary><p>No. Emily is an AI. It reads what you write and replies, but nobody is sitting on the other side.</p></details>
+      <details><summary>Is this therapy?</summary><p>No. Emily can listen and suggest small things to try. It can’t diagnose or treat anything, and it doesn’t replace a doctor or therapist. If you’re in crisis in the UK, call Samaritans free on <a href="tel:116123">116 123</a>, or <a href="tel:999">999</a> in an emergency. In the US, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>.</p></details>
+      <details><summary>What if I don’t know what to write?</summary><p>Tap a mood and stop there. If you want to add more, ask Emily to start you off.</p></details>
+      <details><summary>Do I have to write every day?</summary><p>No. Write when you want to, and carry on from wherever you are.</p></details>
+      <details><summary>Who can use Emily?</summary><p>Adults aged 18 and over in the UK and US, on Android. An iPhone version is on the way.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <img src="assets/icon-180.png" width="180" height="180" alt="">
+    <h2 id="get-h">Tell Emily about today</h2>
+    <p>Free to download, for adults in the UK and US.</p>
+    <a class="btn white" href="https://play.google.com/store/apps/details?id=com.emilyai.app">Get it on Google Play</a>
+    <p class="ios">On iPhone? <a href="mailto:info@lightupp.co.uk?subject=Tell%20me%20when%20Emily%20is%20on%20iPhone">Tell me when Emily arrives</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a href="#home"><img src="assets/emily-logo-light.png" width="720" height="306" alt="Emily, back to top"></a>
+  <nav aria-label="Legal and contact"><a href="https://emilyai.app/privacy">Privacy policy</a><a href="https://emilyai.app/terms">Terms</a><a href="https://emilyai.app/delete-account">Delete your account</a><a href="mailto:info@lightupp.co.uk">Contact us</a></nav>
+  <p class="legal">Emily is an AI, not a therapist, doctor or emergency service. In crisis? UK: Samaritans <a href="tel:116123">116 123</a>, emergency <a href="tel:999">999</a>. US: call or text <a href="tel:988">988</a>, emergency <a href="tel:911">911</a>.<br>© 2026 LPP SALES LTD, Glasgow</p>
+</div></footer>
+
+<script>
+{
+/* The example conversation plays once, the first time it comes into view. */
+const talk = document.getElementById("talk");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  [...talk.children].forEach((n, i) => n.style.setProperty("--i", i));
+  talk.classList.add("wait");
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    talk.classList.add("play");
+    talk.classList.remove("wait");
+    seen.disconnect();
+  }, { threshold: .2 });
+  seen.observe(talk);
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Privacy Policy | Emily</title>
+<meta name="description" content="What Emily collects, why, how long it is kept, and the control you have over it.">
+<link rel="canonical" href="https://emilyai.app/privacy">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5D8D5">
+<link rel="icon" type="image/png" href="/assets/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* Same colours and type as index.html. The policy text itself must match the approved wording. */
+:root { color-scheme: light; --blush: #F5D8D5; --berry: #AF2A5B; --berry-deep: #8F1F49; --green-deep: #2B4841; --sand: #EDE4D7; --oat: #F2EDE1; --paper: #FEFCFB; --ink: #2A241F; --soft: #65594F; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.6 Outfit, "Avenir Next", Avenir, "Segoe UI", sans-serif; overflow-x: clip; }
+a { color: inherit; text-underline-offset: 4px; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; border-radius: 8px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--blush); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.top img { width: 112px; height: auto; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 99px; background: var(--berry); color: #fff; font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--berry-deep); }
+.head { background: var(--blush); padding: 56px 0 72px; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(46px, 6.6vw, 90px); line-height: 1; }
+.head p { margin: 18px 0 0; font-size: 20px; }
+.cols { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 80px; align-items: start; padding: 72px 0 112px; }
+.toc { position: sticky; top: 108px; font-size: 16px; line-height: 1.35; }
+.toc ol { margin: 0; padding-left: 26px; }
+.toc li { padding: 5px 0 5px 4px; }
+.toc li::marker { color: var(--berry); }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.text > * { max-width: 70ch; }
+.text > :first-child { margin-top: 0; font-size: 21px; line-height: 1.5; }
+.text p { margin: 0 0 18px; }
+.text h2 { margin: 64px 0 18px; font-size: clamp(28px, 3vw, 38px); line-height: 1.12; }
+.text h3 { margin: 36px 0 12px; font-size: 23px; line-height: 1.2; }
+.text ul { margin: 0 0 18px; padding-left: 22px; }
+.text li { padding: 5px 0; }
+.text li::marker { color: var(--berry); }
+strong { font-weight: 600; }
+em { font-style: normal; text-decoration: underline; text-decoration-color: var(--berry); text-underline-offset: 4px; }
+.text table { max-width: none; width: 100%; margin: 8px 0 26px; border-collapse: collapse; font-size: 16.5px; line-height: 1.5; }
+th { padding: 0 20px 12px 0; text-align: left; font-weight: 500; color: var(--soft); }
+td { padding: 16px 20px 16px 0; border-top: 2px solid var(--sand); vertical-align: top; }
+td:first-child { width: 25%; }
+footer { background: var(--green-deep); color: var(--oat); padding: 40px 0 44px; font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: center; justify-content: space-between; }
+footer img { width: 128px; height: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+footer nav a { padding: 10px 0; text-underline-offset: 5px; }
+footer p { flex-basis: 100%; margin: 0; }
+footer :focus-visible { outline-color: #fff; }
+@media (max-width: 960px) {
+  .top .wrap { height: 68px; }
+  .top img { width: 100px; }
+  .head { padding: 36px 0 48px; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 44px 0 80px; }
+  .toc { position: static; padding: 20px 22px; border-radius: 28px; background: var(--oat); font-size: 17px; }
+  .toc li { padding: 7px 0 7px 4px; }
+}
+@media (max-width: 700px) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .text table, tbody, tr, td { display: block; }
+  tr { padding: 18px 0; border-top: 2px solid var(--sand); }
+  td, td:first-child { width: auto; padding: 0 0 10px; border: 0; }
+  td:first-child { font-size: 19px; }
+  td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 15px; color: var(--soft); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/assets/emily-logo.png" width="720" height="306" alt="Emily, home"></a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.emilyai.app">Get Emily</a>
+</div></header>
+<main>
+<div class="head"><div class="wrap">
+  <h1>Privacy Policy</h1>
+  <p>Last updated 14 December 2026</p>
+</div></div>
+<div class="wrap cols">
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#s1">Who is responsible for your data</a></li>
+      <li><a href="#s2">The most important thing to understand</a></li>
+      <li><a href="#s3">What we collect</a></li>
+      <li><a href="#s4">Our legal basis</a></li>
+      <li><a href="#s5">Who else processes your data</a></li>
+      <li><a href="#s6">Where your data is held</a></li>
+      <li><a href="#s7">How long we keep it</a></li>
+      <li><a href="#s8">Your rights</a></li>
+      <li><a href="#s9">Security</a></li>
+      <li><a href="#s10">Children</a></li>
+      <li><a href="#s11">Automated processing</a></li>
+      <li><a href="#s12">Changes</a></li>
+      <li><a href="#s13">Contact</a></li>
+    </ol>
+  </nav>
+  <article class="text">
+<p>Emily AI (&ldquo;Emily&rdquo;, &ldquo;the app&rdquo;, &ldquo;we&rdquo;) is a private AI companion for
+emotional support. This policy explains what we collect, why, how long we keep
+it, and the control you have over it.</p>
+
+<p>We have written this in plain language deliberately. If anything here is
+unclear, ask us before you use the app.</p>
+
+<h2 id="s1">1. Who is responsible for your data</h2>
+<p>The data controller is <strong>LPP SALES LTD</strong>, <strong>96 Caledonia Street, Glasgow, G5 0XG</strong>,
+United Kingdom. You can reach us at <a href="mailto:info@lightupp.co.uk">info@lightupp.co.uk</a>
+for any privacy question, including requests to access or delete your data.</p>
+
+<h2 id="s2">2. The most important thing to understand</h2>
+<p>Emily is designed for you to talk honestly about how you feel. That means the
+app processes information about your <strong>mental and emotional health</strong>. Under UK
+and EU data protection law this is &ldquo;special category&rdquo; data and receives extra
+protection.</p>
+<p>We process it <strong>only with your explicit consent</strong>, which you give when you
+create an account and, separately, when you enable AI-generated reflections. You
+can withdraw either consent at any time from inside the app.</p>
+<p><strong>Emily is not a medical service.</strong> She is a supportive AI companion, not a
+licensed therapist or medical professional, and does not provide diagnosis or
+treatment. Nothing you write is reviewed by a clinician.</p>
+
+<h2 id="s3">3. What we collect</h2>
+<table>
+<thead><tr><th scope="col">Category</th><th scope="col">What it is</th><th scope="col">Why we hold it</th></tr></thead>
+<tbody>
+<tr><td data-label="Category"><strong>Account</strong></td><td data-label="What it is">Email address and display name</td><td data-label="Why we hold it">To create your account and sign you in</td></tr>
+<tr><td data-label="Category"><strong>Getting-to-know-you answers</strong></td><td data-label="What it is">Your responses to the onboarding questions, including questions about how you have been feeling</td><td data-label="Why we hold it">So your first conversations are relevant rather than generic</td></tr>
+<tr><td data-label="Category"><strong>Conversations</strong></td><td data-label="What it is">Messages you send to Emily and her replies</td><td data-label="Why we hold it">To hold the conversation and to let it continue across sessions</td></tr>
+<tr><td data-label="Category"><strong>Mood entries</strong></td><td data-label="What it is">The mood you log and when</td><td data-label="Why we hold it">To show you your own patterns over time</td></tr>
+<tr><td data-label="Category"><strong>Journal entries</strong></td><td data-label="What it is">What you write, and any AI-prepared draft you keep</td><td data-label="Why we hold it">To store your journal</td></tr>
+<tr><td data-label="Category"><strong>Intentions</strong></td><td data-label="What it is">The small commitments you record</td><td data-label="Why we hold it">To show them back to you</td></tr>
+<tr><td data-label="Category"><strong>What Emily understands</strong></td><td data-label="What it is">Notes Emily forms about what matters to you &mdash; people, goals, recurring worries &mdash; derived from your conversations</td><td data-label="Why we hold it">So Emily remembers you between sessions. Created <em>only</em> if you enable AI reflections</td></tr>
+<tr><td data-label="Category"><strong>Subscription and purchases</strong></td><td data-label="What it is">Whether you have an active subscription and when it renews or expires, and a record of each purchase, renewal and refund with the amount paid</td><td data-label="Why we hold it">To give you access to paid features, and to know what the service earns</td></tr>
+<tr><td data-label="Category"><strong>How you use the app</strong></td><td data-label="What it is">Which screens you open, how long a visit lasts and which features you use, kept against your account. Never what you write: no chat text, journal text or free-text answers. We also keep a count of how much AI processing your account uses.</td><td data-label="Why we hold it">To see where people get stuck or leave, to learn what helps, and to keep our costs in check. You can switch screen and feature tracking off in Settings &rsaquo; Share usage data.</td></tr>
+<tr><td data-label="Category"><strong>Crash reports</strong></td><td data-label="What it is">Technical details of a crash, with your device model and system version. No conversation or journal content.</td><td data-label="Why we hold it">To find and fix bugs. Switched off by the same setting.</td></tr>
+<tr><td data-label="Category"><strong>Referral code</strong></td><td data-label="What it is">If someone&rsquo;s link brought you to the app, the code on that link</td><td data-label="Why we hold it">To credit that person with your sign-up and, if you subscribe, to pay them a commission. They see a count, never who you are.</td></tr>
+<tr><td data-label="Category"><strong>Ads measurement (only if you turn it on)</strong></td><td data-label="What it is">Your device&rsquo;s advertising ID and basic device details, that you installed or opened the app, that you signed up, and which plan you bought and its price. Never your conversations, mood, journal or answers about how you feel.</td><td data-label="Why we hold it">So we can see which of our own ads bring people to Emily. Off unless you tick it at sign-up or switch it on in Settings &rsaquo; Ads measurement with Meta.</td></tr>
+<tr><td data-label="Category"><strong>Consent records</strong></td><td data-label="What it is">Which permissions you granted and when</td><td data-label="Why we hold it">Legally required proof of consent</td></tr>
+</tbody>
+</table>
+
+<h3>What we do not collect</h3>
+<ul>
+<li><strong>No payment card details, ever.</strong> Purchases are handled entirely by Google Play or the Apple App Store using the payment method already on your device account. We never see your card.</li>
+<li>No contacts, photos, location or camera access.</li>
+<li>The microphone is used only when you tap to speak a journal entry, and only while you are speaking. Your phone's own speech service turns your voice into text; Emily AI receives only the text, never the recording.</li>
+<li>No advertising identifiers, unless you turn on ads measurement (see above). Emily never shows you adverts.</li>
+</ul>
+
+<h2 id="s4">4. Our legal basis</h2>
+<table>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Lawful basis (UK GDPR)</th></tr></thead>
+<tbody>
+<tr><td data-label="Purpose">Creating and running your account</td><td data-label="Lawful basis (UK GDPR)">Performance of a contract (Art. 6(1)(b))</td></tr>
+<tr><td data-label="Purpose">Processing what you tell Emily about your wellbeing</td><td data-label="Lawful basis (UK GDPR)"><strong>Explicit consent</strong> (Art. 9(2)(a))</td></tr>
+<tr><td data-label="Purpose">Generating AI reflections, insights and task suggestions</td><td data-label="Lawful basis (UK GDPR)"><strong>Explicit consent</strong>, given separately and withdrawable</td></tr>
+<tr><td data-label="Purpose">Ads measurement with Meta</td><td data-label="Lawful basis (UK GDPR)">Consent, given separately, off by default and withdrawable in Settings (Art. 6(1)(a))</td></tr>
+<tr><td data-label="Purpose">Keeping records of consent, and security</td><td data-label="Lawful basis (UK GDPR)">Legal obligation and legitimate interests (Art. 6(1)(c), 6(1)(f))</td></tr>
+</tbody>
+</table>
+
+<h2 id="s5">5. Who else processes your data</h2>
+<p>We use a small number of service providers. They act on our instructions and
+may not use your data for their own purposes.</p>
+<table>
+<thead><tr><th scope="col">Provider</th><th scope="col">What they do</th><th scope="col">What they receive</th></tr></thead>
+<tbody>
+<tr><td data-label="Provider"><strong>Anthropic</strong></td><td data-label="What they do">Provides the AI model behind Emily&rsquo;s replies</td><td data-label="What they receive">Your conversation content, in order to generate a response</td></tr>
+<tr><td data-label="Provider"><strong>Google Firebase</strong></td><td data-label="What they do">Verifies Google sign-in, delivers notifications and collects crash reports (Crashlytics)</td><td data-label="What they receive">Your email address and Google account identifier; crash details as described above</td></tr>
+<tr><td data-label="Provider"><strong>Google Play</strong></td><td data-label="What they do">Processes subscription payments, and passes on the referral code from the link you installed through</td><td data-label="What they receive">Purchase and billing information. We receive your subscription status, purchase events and that referral code</td></tr>
+<tr><td data-label="Provider"><strong>OpenAI</strong></td><td data-label="What they do">Turns what Emily remembers into numerical &ldquo;embeddings&rdquo;, so she can find the relevant memory later</td><td data-label="What they receive">Short pieces of text from your conversations. Embeddings are numbers, not readable text</td></tr>
+<tr><td data-label="Provider"><strong>RevenueCat</strong></td><td data-label="What they do">Manages subscription status</td><td data-label="What they receive">An anonymous user identifier and purchase events</td></tr>
+<tr><td data-label="Provider"><strong>Render</strong></td><td data-label="What they do">Hosts our servers and database</td><td data-label="What they receive">Stores the data described above</td></tr>
+</tbody>
+</table>
+<h3>Meta, only if you turn it on</h3>
+<p>If you turn on ads measurement, the app sends the ads measurement details
+listed in section 3 to Meta (Facebook). Because Emily is a wellbeing app, this
+also tells Meta that you use one. Unlike the providers above, Meta may also use
+what it receives for its own purposes, under
+<a href="https://www.facebook.com/privacy/policy/">Meta&rsquo;s own privacy policy</a>.
+If you leave it off, the app sends Meta nothing. You can turn it off at any time
+in Settings; that stops anything further being sent, but does not recall what
+was already sent.</p>
+<p><strong>We do not sell your data. We never share your conversations, mood or
+journal for advertising. We never make your conversations public, and Emily has
+no social, sharing or comparison features of any kind.</strong></p>
+
+<h2 id="s6">6. Where your data is held</h2>
+<p>Our servers and database are hosted in the <strong>United States</strong> (Render, Oregon
+region), and Anthropic processes conversation content in the United States.
+Where data leaves the UK or EEA, transfers are made under the safeguards
+permitted by UK GDPR &mdash; the UK International Data Transfer Addendum and the EU
+Standard Contractual Clauses.</p>
+
+<h2 id="s7">7. How long we keep it</h2>
+<ul>
+<li><strong>While your account is open:</strong> we keep your data so Emily can remember you. That continuity is the point of the product.</li>
+<li><strong>If you delete your account:</strong> your personal data is deleted from our live systems. Backups are overwritten on their normal cycle, within 30 days. Usage, AI-processing and purchase records are kept as totals only, with everything that links them to you removed.</li>
+<li><strong>Commission records:</strong> if someone&rsquo;s link brought you in and you subscribed, the record that one subscription was credited to them is kept so they can be paid. After you delete your account it no longer identifies you.</li>
+<li><strong>Crash reports</strong> are kept by Firebase Crashlytics for 90 days.</li>
+<li><strong>If you withdraw consent for AI reflections:</strong> we stop generating new insights immediately. Existing ones remain visible for you to review or delete.</li>
+<li><strong>Consent records</strong> are kept for as long as we are required to evidence them, even after deletion of other data.</li>
+</ul>
+
+<h2 id="s8">8. Your rights</h2>
+<p>Under UK and EU data protection law you can:</p>
+<ul>
+<li><strong>Access</strong> a copy of your data &mdash; available in-app under Settings, or by emailing us</li>
+<li><strong>Delete</strong> your account and its contents &mdash; available in-app under Settings</li>
+<li><strong>Correct</strong> anything inaccurate, including what Emily believes about you</li>
+<li><strong>Withdraw consent</strong> at any time, without affecting processing already carried out</li>
+<li><strong>Object to</strong> or <strong>restrict</strong> processing</li>
+<li><strong>Port</strong> your data to another service in a machine-readable format</li>
+</ul>
+<p>Most of these are one tap inside the app rather than an email request, because
+we think that is how it should work. We respond to written requests within one
+month.</p>
+<p>If you are unhappy with how we handle your data you can complain to the UK
+Information Commissioner&rsquo;s Office at
+<a href="https://ico.org.uk">ico.org.uk</a>, or to your local supervisory
+authority in the EEA.</p>
+
+<h2 id="s9">9. Security</h2>
+<ul>
+<li>All traffic between the app and our servers is encrypted with HTTPS.</li>
+<li>Your login token is stored in your device&rsquo;s secure keystore, not in ordinary app storage.</li>
+<li>Passwords are stored only as salted hashes. We cannot read your password.</li>
+<li>Access to production data is limited to those who need it to operate the service.</li>
+</ul>
+<p>No system is perfectly secure. If a breach affects your rights we will tell you
+and the ICO without undue delay.</p>
+
+<h2 id="s10">10. Children</h2>
+<p>Emily is for adults. The app is intended for people aged <strong>18 and over</strong> and we
+do not knowingly collect data from under-18s. If you believe a child has created
+an account, contact us and we will delete it.</p>
+
+<h2 id="s11">11. Automated processing</h2>
+<p>Emily forms impressions about you automatically from your conversations in
+order to personalise her responses. This is not used to make decisions with
+legal or similarly significant effects. You can see what she understands,
+correct it, or ask her to forget it.</p>
+
+<h2 id="s12">12. Changes</h2>
+<p>If we make a material change we will tell you in the app before it takes
+effect. The date at the top always shows the current version.</p>
+
+<h2 id="s13">13. Contact</h2>
+<p>Privacy questions, requests, or complaints:
+<a href="mailto:info@lightupp.co.uk">info@lightupp.co.uk</a></p>
+  </article>
+</div>
+</main>
+<footer><div class="wrap">
+  <a href="/"><img src="/assets/emily-logo-light.png" width="720" height="306" alt="Emily, home"></a>
+  <nav aria-label="Legal and contact"><a href="https://emilyai.app/privacy">Privacy policy</a><a href="https://emilyai.app/terms">Terms</a><a href="https://emilyai.app/delete-account">Delete your account</a><a href="mailto:info@lightupp.co.uk">Contact us</a></nav>
+  <p>© 2026 LPP SALES LTD, Glasgow</p>
+</div></footer>
+</body>
+</html>
